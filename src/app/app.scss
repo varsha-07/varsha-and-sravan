@@ -1,0 +1,549 @@
+.book-container-stage {
+    perspective: 2500px;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #0b1117;
+    position: relative;
+}
+
+.book-page-layer {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.cover {
+    background-image: url("../assets/padded-light.png");
+    background-repeat: repeat;
+    background-color: #500009;
+}
+
+.details-theme-haldi {
+    background-image: url("../assets/floral-bg.png");
+    background-repeat: repeat;
+    background-color: #ac894d;
+}
+
+.details-theme-mehendi {
+    background-image: url("../assets/floral-bg.png");
+    background-repeat: repeat;
+    background-color: #629c83;
+}
+
+.details-theme-edurukolu {
+    background-image: url("../assets/floral-bg.png");
+    background-repeat: repeat;
+    background-color: #ac7171;
+}
+
+.details-theme-vivaham {
+    background-image: url("../assets/floral-bg.png");
+    background-repeat: repeat;
+    background-color: rgb(95, 146, 153);
+}
+
+.details-theme-reception {
+    background-image: url("../assets/floral-bg.png");
+    background-repeat: repeat;
+    background-color: #8e7b68;
+}
+
+.rsvp-theme {
+    background-image: url("../assets/padded.png");
+    background-repeat: repeat;
+    background-color: #a17267;
+}
+
+.ganesh-img {
+    max-height: clamp(110px, 15vw, 180px);
+    width: auto;
+    object-fit: contain;
+}
+
+.gowri-mata-img {
+    max-height: clamp(220px, 30vw, 340px);
+    width: auto;
+    object-fit: contain;
+}
+
+.logo {
+    max-height: clamp(220px, 30vw, 340px);
+    width: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.book-background-canvas-haldi {
+    width: 30vw;
+    max-width: 35%;
+    min-width: 15%;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    max-height: 100vh !important;
+    overflow: hidden;
+}
+
+.pandiri-img-side-crop {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    max-height: 100vh !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: left top !important;
+    display: block !important;
+}
+
+.book-background-canvas {
+    width: 100%;
+    height: auto;
+
+    img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 35vh !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
+}
+
+.details-right-container {
+    height: auto !important;
+    min-height: auto !important;
+    width: 100% !important;
+}
+
+.vivaham-img-permanent-top {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 320px !important;
+    max-width: 500px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 20px auto 0 auto !important;
+    -webkit-mask-image:
+        linear-gradient(to bottom, black 55%, transparent 95%),
+        linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+        radial-gradient(circle at center, black 40%, transparent 90%);
+    -webkit-mask-composite: source-in, source-in;
+
+    mask-image:
+        linear-gradient(to bottom, black 55%, transparent 95%),
+        linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+        radial-gradient(circle at center, black 40%, transparent 90%);
+    mask-composite: intersect;
+}
+
+.gods-img-permanent-top {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 320px !important;
+    max-width: 500px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 20px auto 0 auto !important;
+}
+
+.bride-groom-img-permanent-top {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 220px !important;
+    max-width: 320px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 20px auto 0 auto !important;
+}
+
+@media (max-width: 767px) {
+    .details-theme-mehendi {
+        .book-background-canvas img.mehendi-img {
+            max-height: 45vh !important;
+            width: 100% !important;
+            object-fit: contain !important;
+            padding-left: 10px;
+            /* Small safe boundary for mobile screens */
+        }
+    }
+
+    .details-theme-edurukolu {
+        .book-background-canvas img.shiva-parvathi-img-full-view {
+            max-height: 48vh !important;
+            width: 100% !important;
+            object-fit: contain !important;
+            padding-left: 10px;
+        }
+    }
+}
+
+/* 📟 2. TABLET ONLY VIEW (Tabs from 768px up to 1024px wide) */
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .details-theme-mehendi,
+    .details-theme-edurukolu {
+        .book-background-canvas {
+            width: 35vw !important;
+            height: 100vh !important;
+            display: flex !important;
+            align-items: center !important;
+            padding-left: 20px;
+            /* 🌟 Pushes the image container away from the screen edge */
+
+            img.mehendi-img,
+            img.shiva-parvathi-img-full-view {
+                max-height: 90vh !important;
+                /* Prevents touching the top/bottom edges */
+                width: 100% !important;
+                object-fit: contain !important;
+                /* 🌟 Shows the 100% complete image with no side cropping */
+            }
+        }
+
+        .details-right-container {
+            height: 100vh !important;
+            width: auto !important;
+        }
+    }
+}
+
+/* 💻 3. DESKTOP VIEW RESET (Laptops and Monitors 1025px and wider) */
+@media (min-width: 1025px) {
+
+    .details-theme-mehendi,
+    .details-theme-edurukolu {
+
+        .book-background-canvas {
+            width: 30vw !important;
+            max-width: 400px !important;
+            height: 100vh !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            overflow: hidden !important;
+            padding-left: 40px;
+            /* 🌟 Generous, elegant padding from the left monitor frame */
+
+            img.mehendi-img,
+            img.shiva-parvathi-img-full-view {
+                max-height: 85vh !important;
+                /* Keeps the illustration perfectly framed vertically */
+                width: 100% !important;
+                object-fit: contain !important;
+                /* 🌟 Ensures absolutely zero details are cut off on the left or right */
+            }
+        }
+
+        .details-right-container {
+            height: 100vh !important;
+            width: auto !important;
+            flex-grow: 1 !important;
+        }
+    }
+}
+
+.om-pressed-ink {
+    font-size: clamp(2.5rem, 6vw, 3.8rem);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    color: #fae082;
+    text-shadow: -1px -1px 2px rgba(0, 0, 0, 0.6), 1px 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.divine {
+    font-family: 'Cinzel', serif;
+    color: #fae082;
+    text-shadow: -1px -1px 2px rgba(0, 0, 0, 0.6), 1px 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.title-font {
+    font-family: "Cinzel",
+        serif;
+    font-size: clamp(1.1rem, 3.5vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: clamp(1px, 0.5vw, 3px);
+    text-align: center;
+    display: inline-block;
+    width: 100%;
+    background: linear-gradient(135deg, #fae082 0%, #fff7d6 30%, #d4a728 70%, #edd16b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(1px 2px 3px rgba(20, 2, 5, 0.85));
+}
+
+.couple-names-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: min(90vw, 500px);
+
+    .first-name,
+    .second-name {
+        font-family: 'Fleur De Leah', cursive;
+        font-size: clamp(3rem, 10vw, 5.2rem);
+        text-align: center;
+        line-height: 1.1;
+        display: inline-block;
+        width: 100%;
+        background: linear-gradient(135deg, #fae082 0%, #fff7d6 30%, #d4a728 70%, #edd16b 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(1px 2px 3px rgba(20, 2, 5, 0.85));
+    }
+
+    .ampersand {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.2rem, 3vw, 2rem);
+        margin: 0.2rem 0;
+        display: inline-block;
+        color: #fff7d6;
+        text-shadow: 1px 2px 3px rgba(20, 2, 5, 0.85);
+    }
+}
+
+.details-heading-haldi,
+.details-heading-mehendi,
+.details-heading-edurukolu,
+.details-heading-vivaham,
+.details-heading-reception {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    display: inline-block;
+    width: 100%;
+    text-shadow: -1px -2px 2px rgba(25, 38, 15, 0.55), 1px 2px 2px rgba(255, 255, 255, 0.45);
+    mix-blend-mode: multiply;
+}
+
+.details-heading-haldi {
+    color: #500009;
+}
+
+.details-heading-mehendi {
+    color: #925c5c;
+}
+
+.details-heading-edurukolu {
+    color: #ffead3;
+}
+
+.details-heading-vivaham {
+    color: #dfb60c;
+}
+
+.details-heading-reception {
+    color: #ff93ac;
+}
+
+.event-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: clamp(20px, 4vw, 35px);
+    border-radius: 6px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.2), 0px 8px 25px rgba(25, 38, 15, 0.2);
+    max-width: 460px;
+    width: 100%;
+}
+
+.details {
+    padding: clamp(20px, 4vw, 35px);
+    max-width: 460px;
+    width: 100%;
+}
+
+.event-title {
+    font-family: 'Cinzel', serif;
+    color: #045858;
+    letter-spacing: 2px;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+}
+
+.event-time {
+    font-family: 'Playfair Display', serif;
+    color: #042b69;
+    font-style: italic;
+    font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+    margin-top: 6px;
+    margin-bottom: 0;
+}
+
+.reception-img {
+    display: block;
+    margin: 0 auto;
+    width: 85%;
+    max-width: 480px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+.address {
+    font-family: 'Josefin Slab', serif;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e2decd;
+    margin-top: 20px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-bottom: 1px dashed rgba(233, 216, 166, 0.4);
+    padding-bottom: 2px;
+
+    &:hover {
+        color: #ffffff;
+        border-bottom-color: #ffffff;
+        transform: translateY(-1px);
+    }
+}
+
+.clicking-hand {
+    font-size: 16px;
+    margin-left: 8px;
+    display: inline-block;
+    opacity: 0.8;
+    transform: rotate(-45deg);
+    filter: drop-shadow(0px 0px 1px rgba(212, 175, 55, 0.4));
+    animation: physicalClick 1.4s infinite cubic-bezier(0.25, 1, 0.5, 1);
+    transform-origin: bottom right;
+}
+
+.nav-hint-bar {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+
+    .hint-arrow {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+        color: rgba(25, 43, 20, 0.55);
+        letter-spacing: 2px;
+        pointer-events: none;
+    }
+}
+
+.cover,
+.rsvp-theme {
+    .nav-hint-bar .hint-arrow {
+        color: rgba(162, 199, 204, 0.5);
+    }
+}
+
+.dual-hints {
+    justify-content: space-between;
+    width: 100%;
+    max-width: 500px;
+}
+
+.z-index-content {
+    z-index: 5;
+    pointer-events: none;
+}
+
+.details-heading-haldi,
+.details-heading-mehendi,
+.details-heading-edurukolu,
+.details-heading-vivaham,
+.details-heading-reception,
+.event-card,
+.nav-hint-bar {
+    pointer-events: auto;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.85;
+    }
+}
+
+@keyframes physicalClick {
+
+    0%,
+    100% {
+        transform: rotate(-45deg) translate(0, 0) scale(1);
+    }
+
+    40% {
+        transform: rotate(-45deg) translate(-2px, 0) scale(1);
+    }
+
+    50% {
+        transform: rotate(-45deg) translate(-4px, 1px) scale(0.82);
+        opacity: 1;
+    }
+
+    65% {
+        transform: rotate(-45deg) translate(0, 0) scale(1.05);
+    }
+}
+
+.animate-pulse {
+    animation: pulse 2.5s infinite ease-in-out;
+}
+
+.custom-confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.z-index-content {
+    z-index: 5;
+    position: relative;
+}
+
+.details-heading {
+    font-family: "Rajdhani", sans-serif;
+    color: #dcceb4;
+}
+
+.details-intro {
+    font-family: 'Cinzel', serif;
+    color: #23530be8;
+    font-size: clamp(1.1rem, 3.5vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: clamp(1px, 0.5vw, 3px);
+    text-align: center;
+    font-style: italic;
+    display: inline-block;
+    width: 100%;
+    background: linear-gradient(135deg, #fae082 0%, #fff7d6 30%, #bb6a3d 70%, #c09141 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(1px 2px 3px rgba(20, 2, 5, 0.85));
+}
+
+.swastik-pressed-ink {
+    font-size: clamp(2.5rem, 6vw, 3.8rem);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    color: #bb6a3d;
+    text-shadow: -1px -1px 2px rgba(0, 0, 0, 0.6), 1px 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.end-credits {
+    font-family: "Italianno", sans-serif;
+    color: #273550;
+    font-size: clamp(1.2rem, 0.8rem + 2vw, 2.8rem);
+}
